@@ -1,0 +1,291 @@
+---
+import { Image } from 'astro:assets';
+import { profile, skills } from '../data/portfolio';
+import CodeCard from './CodeCard.astro';
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+
+const shown = ['JavaScript', 'React.js', 'Next.js', 'Tailwind CSS', 'MySQL', 'Docker', 'Git'];
+const tech = shown.map((n) => skills.find((s) => s.name === n)).filter((s) => s !== undefined);
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container grid">
+    <div>
+      <p class="eyebrow eyebrow--chip">I'm a {profile.role}</p>
+      <h1 id="hero-title">Hi, I'm <span>{profile.name}</span>{profile.tagline && <>{' '}<small>{profile.tagline}</small></>}</h1>
+      <p class="statement">{profile.statement}</p>
+      <div class="actions">
+        <a class="btn" href="#projects">View my work <Glyph name="arrow" /></a>
+        {profile.resumeFile ? (
+          <a class="btn btn--ghost" href={profile.resumeFile} download>Download CV <Glyph name="download" /></a>
+        ) : (
+          <a class="btn btn--ghost" href="#contact">Contact me <Glyph name="mail" /></a>
+        )}
+      </div>
+      <p class="tech-label">Technologies I work with</p>
+      <ul class="tech" role="list">
+        {tech.map((s) => <li><Icon name={s.icon} size={34} /><span class="visually-hidden">{s.name}</span></li>)}
+      </ul>
+    </div>
+
+    {profile.photo ? (
+      <div class="poster">
+        {/* Giant words behind the photo; you cover the part they cross. */}
+        {profile.backdrop && (
+          <p
+            class:list={['backdrop', { 'backdrop--single': profile.backdrop.length === 1 }]}
+            style={`--chars: ${Math.max(...profile.backdrop.map((w) => w.length))}`}
+            aria-hidden="true"
+          >
+            {profile.backdrop.map((word) => <span>{word}</span>)}
+          </p>
+        )}
+        <div class="glow" aria-hidden="true"></div>
+        <Image
+          class="cutout"
+          src={profile.photo}
+          alt={`Portrait of ${profile.name}`}
+          widths={[400, 600, 800, 1000]}
+          sizes="(min-width: 960px) 540px, 92vw"
+          format="webp"
+          quality={82}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    ) : (
+      <div class="stage">
+        <div class="disc"></div>
+        <svg class="dots" viewBox="0 0 84 66" aria-hidden="true">
+          {Array.from({ length: 30 }, (_, i) => <circle cx={3 + (i % 6) * 15.5} cy={3 + Math.floor(i / 6) * 15} r="1.8" />)}
+        </svg>
+        <svg class="squiggle" viewBox="0 0 70 110" aria-hidden="true">
+          <path d="M54 103C26 108 8 86 18 68c8-14 30-6 24 8-7 16-38 2-36-26C8 28 30 14 56 9M44 3l14 5-7 13" />
+        </svg>
+        <div class="laptop">
+          <div class="screen"><CodeCard /></div>
+          <div class="base"></div>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(40px, 5vw, 72px) clamp(48px, 5vw, 72px);
+  }
+
+  .grid {
+    display: grid;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .grid > * {
+    min-width: 0;
+  }
+
+  h1 {
+    margin-top: 22px;
+    font-size: clamp(34px, 4.1vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, #7d8bff, #a77bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  h1 small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.74em;
+    letter-spacing: -0.01em;
+  }
+
+  .statement {
+    max-width: 30em;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-top: 32px;
+  }
+
+  .tech-label {
+    margin-top: 44px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px clamp(20px, 2.6vw, 38px);
+    margin-top: 16px;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 600px;
+    min-height: clamp(340px, 42vw, 540px);
+    margin-inline: auto;
+  }
+
+  .disc {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(82%, 470px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(35deg, #17124a 12%, #4b34c9 55%, #8a5cf6);
+    transform: translate(-50%, -52%);
+  }
+
+  .dots {
+    position: absolute;
+    top: 6%;
+    right: 0;
+    width: 84px;
+    fill: #7f77d8;
+  }
+
+  .squiggle {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 56px;
+    fill: none;
+    stroke: #e4e6f5;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .laptop {
+    position: relative;
+    width: min(88%, 500px);
+  }
+
+  .screen {
+    width: 88%;
+    margin-inline: auto;
+    padding: 10px 10px 14px;
+    border: 1px solid #39426b;
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: #02040c;
+  }
+
+  .base {
+    height: 20px;
+    border-radius: 3px 3px 18px 18px;
+    background: linear-gradient(#59628e, #252c4d);
+  }
+
+  /* Poster: giant words behind a cut-out portrait that fades into the page. */
+  .poster {
+    --pad-b: clamp(48px, 5vw, 72px);
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    display: grid;
+    justify-items: center;
+    align-self: end;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    margin-bottom: calc(var(--pad-b) * -1);
+  }
+
+  .backdrop {
+    /* Vertically centred on the face; --bd-top is tuned per layout below. */
+    position: absolute;
+    top: var(--bd-top, 17cqi);
+    left: 0;
+    right: 0;
+    display: grid;
+    justify-items: center;
+    /* Sized from the longest line (--chars) so any words fit the width. */
+    font-size: calc(135cqi / var(--chars));
+    font-weight: 700;
+    font-stretch: 100%;
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    transform: scaleY(1.45);
+    transform-origin: top center;
+    pointer-events: none;
+    z-index: -2;
+    color: #7c4df0;
+  }
+
+  /* One line, poster style: very tall condensed letters from the top edge,
+     red fading to black about halfway down, with you covering the middle. */
+  .backdrop--single {
+    --bd-top: 0cqi;
+    font-size: calc(178cqi / var(--chars));
+    font-stretch: 75%;
+    letter-spacing: 0.09em;
+    text-indent: 0.09em; /* balances the trailing letter-space so the line stays centred */
+    transform: scaleY(3.3);
+    background: linear-gradient(180deg, #b49bff 0%, #8257f5 32%, #4b34c9 68%, rgba(75, 52, 201, 0) 98%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .backdrop--single ~ .cutout {
+    margin-top: 2cqi;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 18% 4% 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(124, 77, 240, 0.42), rgba(124, 77, 240, 0));
+  }
+
+  .cutout {
+    margin-top: 4cqi;
+    width: 92%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+  }
+
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .laptop {
+      width: 100%;
+    }
+
+    .squiggle,
+    .dots {
+      display: none;
+    }
+  }
+</style>

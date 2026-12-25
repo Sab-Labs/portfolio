@@ -1,0 +1,97 @@
+---
+import { profile, facts } from '../data/portfolio';
+import Glyph from './Glyph.astro';
+---
+
+<section class="section section--alt" id="about" aria-labelledby="about-title">
+  <div class="container grid">
+    <div>
+      <p class="eyebrow eyebrow--chip">About me</p>
+      <h2 id="about-title">I build full stack web applications</h2>
+      <p class="text">{profile.about.join(' ')}</p>
+      <a class="btn btn--ghost" href="#experience">See my experience <Glyph name="user" /></a>
+    </div>
+    <ul class="facts" role="list">
+      {facts.map((f) => (
+        <li>
+          <span class="tile"><Glyph name={f.icon} size={26} /></span>
+          <p><strong>{f.value}</strong>{f.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 48px 72px;
+    align-items: center;
+  }
+
+  h2 {
+    max-width: 16em;
+    margin-top: 16px;
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+
+  .text {
+    max-width: 34em;
+    margin: 16px 0 28px;
+    color: var(--muted);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 26px 20px;
+  }
+
+  .facts p {
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  strong {
+    display: block;
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .tile {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: #5a4be0;
+    color: #fff;
+  }
+
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .facts li:nth-child(odd) {
+      border-right: 1px solid var(--border);
+    }
+
+    .facts li:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import type { Project } from '../data/portfolio';
+import Glyph from './Glyph.astro';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const links = [
+  project.links?.demo ? { label: 'View project', href: project.links.demo } : null,
+  project.links?.code ? { label: 'View code', href: project.links.code } : null,
+].filter((l) => l !== null);
+---
+
+<article>
+  <ProjectArt art={project.art} />
+  <div class="body">
+    <h3>{project.title}</h3>
+    <p>{project.problem}</p>
+    <p>{project.contribution}</p>
+    <p class="stack"><span class="visually-hidden">Built with </span>{project.stack.join(', ')}</p>
+    {links.length > 0 && (
+      <p class="links">
+        {links.map((l) => (
+          <a href={l.href} rel="noopener noreferrer" target="_blank">
+            {l.label}<span class="visually-hidden">: {project.title} (opens in a new tab)</span> <Glyph name="arrow" size={15} />
+          </a>
+        ))}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #2f3861;
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+  }
+
+  h3 {
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .stack {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--accent);
+    font-size: 14.5px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 20px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+</style>

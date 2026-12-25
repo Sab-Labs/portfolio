@@ -1,0 +1,57 @@
+---
+import { skills, otherTools } from '../data/portfolio';
+import Icon from './Icon.astro';
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">My skills</p>
+      <h2 id="skills-title">Technologies I use</h2>
+    </header>
+    <ul class="skills" role="list">
+      {skills.map((s) => (
+        <li>
+          <Icon name={s.icon} size={30} />
+          <h3>{s.name}</h3>
+          <p>{s.detail}</p>
+        </li>
+      ))}
+    </ul>
+    {otherTools.length > 0 && <p class="other">I also use {new Intl.ListFormat('en').format(otherTools)}.</p>}
+  </div>
+</section>
+
+<style>
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 0 56px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 18px;
+    border-bottom: 2px solid #252b55;
+  }
+
+  h3 {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+
+  li p {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 14.5px;
+    text-align: right;
+  }
+
+  .other {
+    margin-top: 32px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>

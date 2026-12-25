@@ -1,0 +1,13 @@
+---
+import { icons, type IconName } from '../data/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  color?: string;
+}
+
+const { name, size = 28, color = icons[name].color } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" width={size} height={size} fill={color} aria-hidden="true"><path d={icons[name].path} /></svg>

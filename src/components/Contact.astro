@@ -1,0 +1,162 @@
+---
+import { profile } from '../data/portfolio';
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="section section--alt" id="contact" aria-labelledby="contact-title">
+  <div class="container grid">
+    <div>
+      <p class="eyebrow">Let's work together</p>
+      <h2 id="contact-title">Have a role or project in mind?</h2>
+      <p class="text">Email is the fastest way to reach me.</p>
+      <a class="btn" href={`mailto:${profile.email}`}>Get in touch <Glyph name="arrow" /></a>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 40 30" width="40" height="30" fill="#6d6df5" aria-hidden="true"><path d="M0 30V17C0 7 5 1 15 0v6c-5 1-7 4-7 8h7v16zM23 30V17C23 7 28 1 38 0v6c-5 1-7 4-7 8h7v16z" /></svg>
+      <div>
+        <blockquote>{profile.about.at(-1)}</blockquote>
+        <figcaption><strong>{profile.name}</strong>{profile.role}</figcaption>
+      </div>
+    </figure>
+
+    <div>
+      <p class="eyebrow">Find me on</p>
+      <ul class="social" role="list">
+        {profile.links.github && <li><a href={profile.links.github} rel="noopener noreferrer" target="_blank"><Icon name="github" /><span class="visually-hidden">GitHub (opens in a new tab)</span></a></li>}
+        {profile.links.linkedin && <li><a href={profile.links.linkedin} rel="noopener noreferrer" target="_blank"><Icon name="linkedin" /><span class="visually-hidden">LinkedIn (opens in a new tab)</span></a></li>}
+      </ul>
+      <a class="email" href={`mailto:${profile.email}`}><Glyph name="mail" size={20} />{profile.email}</a>
+      <button class="copy" type="button" data-copy={profile.email} hidden><Glyph name="copy" size={20} /><span class="contact__copy-label">Copy email</span></button>
+      <p class="visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  if (button && navigator.clipboard && window.isSecureContext) {
+    const label = button.querySelector<HTMLElement>('.contact__copy-label');
+    const original = label?.textContent ?? 'Copy email';
+    let timer: number | undefined;
+    button.hidden = false;
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (label) label.textContent = 'Email copied';
+        if (status) status.textContent = 'Email address copied to clipboard.';
+      } catch {
+        if (label) label.textContent = 'Copy failed';
+        if (status) status.textContent = 'Could not copy. Select the address instead.';
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = original;
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .grid > * {
+    min-width: 0;
+  }
+
+  h2 {
+    margin-top: 6px;
+    font-size: clamp(25px, 2.2vw, 30px);
+  }
+
+  .text {
+    margin: 10px 0 22px;
+    color: var(--muted);
+  }
+
+  figure {
+    display: flex;
+    gap: 22px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  figure svg {
+    flex: none;
+  }
+
+  blockquote {
+    color: #d5d9ea;
+  }
+
+  figcaption {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  strong {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .social {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0 6px -8px;
+  }
+
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .email,
+  .copy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d5d9ea;
+    font: 400 16px/1.4 var(--font);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .email:hover,
+  .copy:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .email :global(svg),
+  .copy :global(svg) {
+    flex: none;
+    color: var(--accent);
+  }
+
+  @media (min-width: 1040px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+      gap: 48px;
+    }
+  }
+</style>

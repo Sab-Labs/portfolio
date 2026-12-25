@@ -1,0 +1,120 @@
+---
+import { projects } from '../data/portfolio';
+import ProjectCard from './ProjectCard.astro';
+---
+
+<section class="section section--alt" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Featured projects</p>
+      <h2 id="projects-title">Some of my recent work</h2>
+    </header>
+    <ul class="track" role="list" tabindex="0" aria-label="Projects, scrolls sideways" data-track>
+      {projects.map((p) => <li><ProjectCard project={p} /></li>)}
+    </ul>
+    <div class="dots" data-dots></div>
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  const dots = document.querySelector<HTMLElement>('[data-dots]');
+
+  if (track && dots) {
+    const cards = [...track.children] as HTMLElement[];
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+    const sync = () => {
+      const i = Math.round(track.scrollLeft / step());
+      [...dots.children].forEach((d, n) => {
+        if (n === i) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    };
+    const build = () => {
+      const stops = Math.round((track.scrollWidth - track.clientWidth) / step()) + 1;
+      if (stops !== dots.children.length) {
+        dots.replaceChildren(
+          ...Array.from({ length: stops > 1 ? stops : 0 }, (_, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', `Scroll to project ${i + 1}`);
+            b.addEventListener('click', () => {
+              const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+              track.scrollTo({ left: i * step(), behavior: calm ? 'auto' : 'smooth' });
+            });
+            return b;
+          }),
+        );
+      }
+      sync();
+    };
+    track.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(build).observe(track);
+  }
+</script>
+
+<style>
+  .track {
+    position: relative;
+    --gap: 28px;
+    --show: 1.08;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - var(--gap) * (var(--show) - 1)) / var(--show));
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    scrollbar-color: #3b4478 transparent;
+    scrollbar-width: thin;
+  }
+
+  li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 680px) {
+    .track {
+      --show: 2;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .track {
+      --show: 3;
+    }
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 6px;
+  }
+
+  .dots :global(button) {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dots :global(button::before) {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6670a0;
+  }
+
+  .dots :global(button[aria-current]::before) {
+    background: var(--accent);
+    width: 24px;
+    border-radius: 5px;
+  }
+</style>

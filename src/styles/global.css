@@ -1,0 +1,205 @@
+:root {
+  --bg: #050816;
+  --bg-alt: #090e22;
+  --surface: #0c1229;
+  --border: #232b4d;
+  --text: #f4f5fc;
+  --muted: #a9b0ca;
+  --accent: #a78bfa;
+  --grad: linear-gradient(90deg, #4a62f0, #7c4df0);
+  --font: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --gutter: clamp(20px, 5vw, 64px);
+  --header-h: 76px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg,
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(56px, 6vw, 84px);
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eyebrow--chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #151a3a;
+}
+
+.section__head {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.section__head h2 {
+  margin-top: 6px;
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+
+.section__head h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: var(--grad);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--grad) border-box;
+  color: #fff;
+  font: 600 16px/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 150ms ease, border-color 150ms ease;
+}
+
+.btn:hover {
+  color: #fff;
+  filter: brightness(1.12);
+}
+
+.btn--ghost {
+  border-color: #7d86ab;
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  border-color: #fff;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: #050816;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #050816;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

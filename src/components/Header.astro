@@ -1,0 +1,176 @@
+---
+import { profile } from '../data/portfolio';
+import Glyph from './Glyph.astro';
+
+const items = [
+  { href: '#top', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="#top" aria-label={`${profile.name}, back to top`}>
+      <svg viewBox="0 0 34 24" width="34" height="24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 5 3 12l7 7" stroke="#6d7dff" /><path d="m24 5 7 7-7 7" stroke="#a78bfa" /><path d="m20 3-6 18" stroke="#8b7dff" />
+      </svg>
+      {profile.name}
+    </a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="nav-list" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav aria-label="Primary">
+      <ul id="nav-list" role="list">
+        {items.map((item, i) => (
+          <li><a href={item.href} aria-current={i === 0 ? 'true' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn hire" href="#contact">Hire me <Glyph name="arrow" /></a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle');
+  const list = document.getElementById('nav-list');
+
+  if (toggle && list) {
+    toggle.hidden = false;
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      list.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    list.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && list.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  // Underline the section being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#nav-list a')];
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash));
+  const update = () => {
+    let current = 0;
+    sections.forEach((s, i) => {
+      if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.35) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  document.addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid #151b36;
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 24px;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 2.2vw, 34px);
+  }
+
+  li a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #d5d9ea;
+    text-decoration: none;
+  }
+
+  li a:hover,
+  li a[aria-current] {
+    color: #fff;
+  }
+
+  li a[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 2px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--grad);
+  }
+
+  .hire {
+    min-height: 44px;
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  @media (max-width: 959px) {
+    :global(html.js) .toggle {
+      order: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #7d86ab;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .hire {
+      display: none;
+    }
+
+    nav {
+      order: 2;
+      width: 100%;
+    }
+
+    :global(html.js) ul {
+      display: none;
+      flex-direction: column;
+      padding-bottom: 12px;
+    }
+
+    :global(html.js) ul.is-open {
+      display: flex;
+    }
+  }
+</style>
