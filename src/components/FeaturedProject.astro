@@ -1,0 +1,203 @@
+---
+import type { Project } from '../data/portfolio';
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="featured" aria-labelledby="featured-title">
+  <div class="media">
+    <ProjectArt art={project.art} />
+  </div>
+
+  <div class="body">
+    <div class="intro">
+    <p class="tags">
+      <span class="tag tag--accent">Featured</span>
+      {project.kind && <span class="tag">{project.kind}</span>}
+    </p>
+    <h3 id="featured-title">{project.title}</h3>
+    <p class="problem">{project.problem}</p>
+    <p class="contribution">{project.contribution}</p>
+
+    {(project.links?.code || project.links?.demo) && (
+      <div class="actions">
+        {project.links?.demo && (
+          <a class="btn" href={project.links.demo} rel="noopener noreferrer" target="_blank">
+            View live<span class="visually-hidden"> {project.title} (opens in a new tab)</span> <Glyph name="arrow" />
+          </a>
+        )}
+        {project.links?.code && (
+          <a
+            class:list={['btn', { 'btn--ghost': project.links?.demo }]}
+            href={project.links.code}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Icon name="github" size={20} color="currentColor" /> View code on GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        )}
+      </div>
+    )}
+    </div>
+
+    <div class="details">
+      {project.highlights && project.highlights.length > 0 && (
+        <>
+          <h4 class="label">Key features</h4>
+          <ul class="highlights">
+            {project.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </>
+      )}
+      <h4 class="label">Built with</h4>
+      <ul class="stack" role="list">
+        {project.stack.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  .featured {
+    display: grid;
+    margin-bottom: 40px;
+    border: 1px solid #3b3f8a;
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .media {
+    background: #1c1a4a;
+  }
+
+  /* Banner across the top; a wider crop of the drawing on big screens. */
+  @media (min-width: 680px) {
+    .media :global(svg) {
+      aspect-ratio: 400 / 150;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .media :global(svg) {
+      aspect-ratio: 400 / 135;
+    }
+  }
+
+  .body {
+    display: grid;
+    gap: 28px 56px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .intro,
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .label {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .label + * {
+    margin-top: -4px;
+  }
+
+  .details .label:not(:first-child) {
+    margin-top: 8px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tag--accent {
+    border-color: transparent;
+    background: var(--grad);
+    color: #fff;
+  }
+
+  h3 {
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .problem {
+    color: var(--text);
+    font-size: 17px;
+  }
+
+  .contribution {
+    color: var(--muted);
+  }
+
+  .highlights {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  .highlights li::marker {
+    color: var(--accent);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack li {
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: #1d2350;
+    color: #d5d9ea;
+    font-size: 14px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin-top: 8px;
+  }
+
+  @media (min-width: 960px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

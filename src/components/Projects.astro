@@ -1,6 +1,10 @@
 ---
 import { projects } from '../data/portfolio';
+import FeaturedProject from './FeaturedProject.astro';
 import ProjectCard from './ProjectCard.astro';
+
+const featured = projects.find((p) => p.featured);
+const rest = projects.filter((p) => p !== featured);
 ---
 
 <section class="section section--alt" id="projects" aria-labelledby="projects-title">
@@ -9,8 +13,9 @@ import ProjectCard from './ProjectCard.astro';
       <p class="eyebrow">Featured projects</p>
       <h2 id="projects-title">Some of my recent work</h2>
     </header>
-    <ul class="track" role="list" tabindex="0" aria-label="Projects, scrolls sideways" data-track>
-      {projects.map((p) => <li><ProjectCard project={p} /></li>)}
+    {featured && <FeaturedProject project={featured} />}
+    <ul class="track" role="list" tabindex="0" aria-label="More projects, scrolls sideways" data-track>
+      {rest.map((p) => <li><ProjectCard project={p} /></li>)}
     </ul>
     <div class="dots" data-dots></div>
   </div>

@@ -51,6 +51,38 @@ const cells = Array.from({ length: 48 }, (_, i) => {
       {bars.map((h, i) => <rect x={30 + i * 10.1} y={95 - h / 2} width="5" height={h} rx="2.5" fill={i > 11 && i < 22 ? '#7c4df0' : '#2fc3b0'} />)}
     </g>
   )}
+  {art === 'dashboard' && (
+    <g>
+      <rect width="400" height="190" fill="#1c1a4a" />
+      <g transform="rotate(-5 200 95)">
+        <rect x="34" y="14" width="332" height="196" rx="10" fill="#0c1029" />
+        {/* sidebar */}
+        <rect x="34" y="14" width="64" height="196" rx="10" fill="#1d2350" />
+        <rect x="46" y="28" width="40" height="8" rx="4" fill="#a78bfa" />
+        <g fill="#2c3466"><rect x="46" y="50" width="40" height="6" rx="3" /><rect x="46" y="64" width="34" height="6" rx="3" /><rect x="46" y="92" width="38" height="6" rx="3" /><rect x="46" y="106" width="30" height="6" rx="3" /></g>
+        <rect x="42" y="74" width="48" height="12" rx="4" fill="#7c4df0" />
+        {/* stat tiles */}
+        <g fill="#1d2350"><rect x="110" y="26" width="76" height="40" rx="6" /><rect x="194" y="26" width="76" height="40" rx="6" /><rect x="278" y="26" width="76" height="40" rx="6" /></g>
+        <rect x="118" y="34" width="30" height="5" rx="2.5" fill="#8f97c4" /><rect x="118" y="46" width="44" height="12" rx="3" fill="#f3f4ff" />
+        <rect x="202" y="34" width="30" height="5" rx="2.5" fill="#8f97c4" /><rect x="202" y="46" width="36" height="12" rx="3" fill="#f3f4ff" />
+        <rect x="286" y="34" width="30" height="5" rx="2.5" fill="#8f97c4" /><rect x="286" y="46" width="40" height="12" rx="3" fill="#c9b8ff" />
+        {/* bar chart */}
+        <rect x="110" y="74" width="120" height="70" rx="6" fill="#1d2350" />
+        <g fill="#7c4df0"><rect x="122" y="112" width="12" height="24" rx="2" /><rect x="140" y="96" width="12" height="40" rx="2" /><rect x="158" y="104" width="12" height="32" rx="2" /><rect x="176" y="86" width="12" height="50" rx="2" /></g>
+        <rect x="194" y="100" width="12" height="36" rx="2" fill="#c9b8ff" /><rect x="212" y="92" width="12" height="44" rx="2" fill="#4a62f0" />
+        {/* asset table */}
+        <rect x="238" y="74" width="116" height="122" rx="6" fill="#1d2350" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g>
+            <rect x="246" y={86 + i * 22} width="52" height="6" rx="3" fill="#8f97c4" />
+            <rect x="306" y={83 + i * 22} width="38" height="12" rx="6" fill={i === 1 ? '#5a4be0' : i === 3 ? '#4a37a8' : '#2c3466'} />
+          </g>
+        ))}
+        <rect x="110" y="152" width="120" height="44" rx="6" fill="#1d2350" />
+        <g fill="#2c3466"><rect x="120" y="162" width="96" height="6" rx="3" /><rect x="120" y="176" width="70" height="6" rx="3" /></g>
+      </g>
+    </g>
+  )}
   {art === 'site' && (
     <g>
       <rect width="400" height="190" fill="#12256b" />

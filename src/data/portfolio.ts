@@ -50,7 +50,7 @@ export interface Education {
 
 export interface Project {
   /** Drawn preview shown on the card. */
-  art: 'retrieval' | 'pixels' | 'wave' | 'site';
+  art: 'retrieval' | 'pixels' | 'wave' | 'site' | 'dashboard';
   title: string;
   /** What problem the project addresses. */
   problem: string;
@@ -61,6 +61,12 @@ export interface Project {
     code?: string;
     demo?: string;
   };
+  /** Shown large at the top of Projects. Mark one project only. */
+  featured?: boolean;
+  /** Short label above the featured title, e.g. "Full stack". */
+  kind?: string;
+  /** Key features listed on the featured card. */
+  highlights?: string[];
 }
 
 export interface Skill {
@@ -135,12 +141,32 @@ export const education: Education = {
 
 export const facts: Fact[] = [
   { value: '2', label: 'Internships', icon: 'briefcase' },
-  { value: '4', label: 'Projects built', icon: 'code' },
+  { value: '5', label: 'Projects built', icon: 'code' },
   { value: '15', label: 'Technologies I work with', icon: 'layers' },
   { value: 'B.Tech', label: 'Computer Science, 2025', icon: 'cap' },
 ];
 
 export const projects: Project[] = [
+  {
+    title: 'IT Asset Management Register',
+    art: 'dashboard',
+    featured: true,
+    kind: 'Full stack',
+    problem:
+      "Replaces spreadsheets with one register that tracks every IT asset an organization owns: who has it, where it is, its warranty, and what it's worth today.",
+    contribution:
+      'I built the whole application: a Next.js web app, a NestJS REST API and a PostgreSQL database with Prisma, all in strict TypeScript.',
+    highlights: [
+      'Full asset lifecycle: registration, allocation, transfers, returns, maintenance, warranty and retirement',
+      'Role-based access for 5 roles, checked on every API call and denied by default',
+      'Secure sign-in with HttpOnly cookie sessions, rotating refresh tokens and account lockout',
+      'Every upload virus-scanned with ClamAV, stored on disk or Azure Blob Storage',
+      'Dashboard, CSV and Excel reports, depreciation and a complete audit log',
+      'Dockerized, with CI running tests, Gitleaks, Semgrep and Trivy security scans',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker'],
+    links: { code: 'https://github.com/Sab-Labs/it-asset-management-register' },
+  },
   {
     title: 'Agency Website',
     art: 'site',
