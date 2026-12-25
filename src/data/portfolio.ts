@@ -142,7 +142,7 @@ export const education: Education = {
 export const facts: Fact[] = [
   { value: '2', label: 'Internships', icon: 'briefcase' },
   { value: '5', label: 'Projects built', icon: 'code' },
-  { value: '15', label: 'Technologies I work with', icon: 'layers' },
+  { value: '19', label: 'Technologies I work with', icon: 'layers' },
   { value: 'B.Tech', label: 'Computer Science, 2025', icon: 'cap' },
 ];
 
@@ -203,14 +203,18 @@ export const projects: Project[] = [
 
 export const skills: Skill[] = [
   { name: 'JavaScript', icon: 'javascript', detail: 'Axagon, Agency Website' },
+  { name: 'TypeScript', icon: 'typescript', detail: 'IT Asset Register' },
   { name: 'React.js', icon: 'react', detail: 'Axagon, Agency Website' },
-  { name: 'Next.js', icon: 'nextdotjs', detail: 'React framework' },
+  { name: 'Next.js', icon: 'nextdotjs', detail: 'IT Asset Register' },
   { name: 'Tailwind CSS', icon: 'tailwindcss', detail: 'Axagon, Agency Website' },
+  { name: 'NestJS', icon: 'nestjs', detail: 'REST API, IT Asset Register' },
+  { name: 'PostgreSQL', icon: 'postgresql', detail: 'IT Asset Register' },
+  { name: 'Prisma', icon: 'prisma', detail: 'ORM, migrations' },
+  { name: 'MySQL', icon: 'mysql', detail: 'Databases' },
   { name: 'HTML', icon: 'html5', detail: 'Web interfaces' },
   { name: 'CSS', icon: 'css3', detail: 'Web interfaces' },
-  { name: 'MySQL', icon: 'mysql', detail: 'Databases' },
-  { name: 'Jest', icon: 'jest', detail: 'Testing' },
-  { name: 'Docker', icon: 'docker', detail: 'Containers' },
+  { name: 'Jest', icon: 'jest', detail: 'API tests' },
+  { name: 'Docker', icon: 'docker', detail: 'IT Asset Register' },
   { name: 'Git', icon: 'git', detail: 'Version control' },
   { name: 'GitHub', icon: 'github', detail: 'Code hosting' },
   { name: 'Python', icon: 'python', detail: 'Machine learning, data' },
