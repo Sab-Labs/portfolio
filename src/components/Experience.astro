@@ -4,63 +4,60 @@ import { education, experience, certifications, awards } from '../data/portfolio
 
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="container">
-    <header class="section__head">
-      <p class="eyebrow">My background</p>
-      <h2 id="experience-title">Experience and education</h2>
-    </header>
-    <div class="grid">
-      {experience.map((job) => (
-        <article>
-          <h3>{job.role}</h3>
-          <p class="org">{job.organization}{job.location && `, ${job.location}`}</p>
-          <p>{job.period}</p>
-          <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
-        </article>
-      ))}
+    <h2 class="section__title" id="experience-title">Experience and education</h2>
+    {experience.map((job) => (
       <article>
-        <h3>{education.degree}</h3>
-        <p class="org">{education.institution}{education.location && `, ${education.location}`}</p>
-        <p>{education.period}</p>
-        {education.specialization && <p class="more">Specialization in {education.specialization}.</p>}
-        {education.coursework && <p>Coursework: {education.coursework.join(', ')}.</p>}
+        <p class="period">{job.period}</p>
+        <div>
+          <h3>{job.role}</h3>
+          <p>{job.organization}{job.location && `, ${job.location}`}</p>
+        </div>
+        <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
       </article>
-      {(certifications.length > 0 || awards.length > 0) && (
-        <article>
-          {certifications.map((c) => (
-            <div>
-              <h3>{c.name}</h3>
-              <p class="org">{c.issuer}</p>
-              {c.period && <p>{c.period}</p>}
-            </div>
-          ))}
-          {awards.map((a) => (
-            <div>
-              <h3>{a.name}</h3>
-              <p class="org">{[a.issuer, a.year].filter(Boolean).join(', ')}</p>
-              {a.detail && <p>{a.detail}</p>}
-            </div>
-          ))}
-        </article>
-      )}
-    </div>
+    ))}
+    <article>
+      <p class="period">{education.period}</p>
+      <div>
+        <h3>{education.degree}</h3>
+        <p>{education.institution}{education.location && `, ${education.location}`}</p>
+      </div>
+      <div>
+        {education.specialization && <p>Specialization in {education.specialization}</p>}
+        {education.coursework && <p>Coursework: {education.coursework.join(', ')}</p>}
+      </div>
+    </article>
+    {certifications.map((c) => (
+      <article>
+        <p class="period">{c.period}</p>
+        <div>
+          <h3>{c.name}</h3>
+          <p>{c.issuer}</p>
+        </div>
+      </article>
+    ))}
+    {awards.map((a) => (
+      <article>
+        <p class="period">{a.year}</p>
+        <div>
+          <h3>{a.name}</h3>
+          {a.issuer && <p>{a.issuer}</p>}
+        </div>
+        {a.detail && <p>{a.detail}</p>}
+      </article>
+    ))}
   </div>
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: 28px;
-  }
-
   article {
     display: grid;
-    align-content: start;
-    gap: 2px;
-    padding: clamp(22px, 2.4vw, 32px);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
+    gap: 12px 40px;
+    padding-block: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  article:last-child {
+    padding-bottom: 0;
   }
 
   h3 {
@@ -68,23 +65,29 @@ import { education, experience, certifications, awards } from '../data/portfolio
     font-size: 20px;
   }
 
-  article p,
+  p,
   li {
+    color: var(--secondary);
+  }
+
+  .period {
     color: var(--muted);
-  }
-
-  article .org {
-    color: var(--accent);
-  }
-
-  article .more {
-    margin-top: 12px;
+    font: 400 13px/24px var(--mono);
   }
 
   ul {
     display: grid;
     gap: 8px;
-    margin-top: 14px;
-    padding-left: 18px;
+    padding-left: 16px;
+  }
+
+  li::marker {
+    color: var(--muted);
+  }
+
+  @media (min-width: 960px) {
+    article {
+      grid-template-columns: 176px minmax(0, 1fr) minmax(0, 1.5fr);
+    }
   }
 </style>

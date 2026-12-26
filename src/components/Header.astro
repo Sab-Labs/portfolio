@@ -1,6 +1,5 @@
 ---
 import { profile } from '../data/portfolio';
-import Glyph from './Glyph.astro';
 
 const items = [
   { href: '#top', label: 'Home' },
@@ -15,13 +14,11 @@ const items = [
 <header class="site-header">
   <div class="container inner">
     <a class="brand" href="#top" aria-label={`${profile.name}, back to top`}>
-      <svg viewBox="0 0 34 24" width="34" height="24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10 5 3 12l7 7" stroke="#6d7dff" /><path d="m24 5 7 7-7 7" stroke="#a78bfa" /><path d="m20 3-6 18" stroke="#8b7dff" />
-      </svg>
+      <svg viewBox="0 0 34 24" width="28" height="20" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 3 12l7 7M24 5l7 7-7 7M20 3l-6 18" /></svg>
       {profile.name}
     </a>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="nav-list" hidden>
-      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       <span class="visually-hidden">Menu</span>
     </button>
     <nav aria-label="Primary">
@@ -31,7 +28,7 @@ const items = [
         ))}
       </ul>
     </nav>
-    <a class="btn hire" href="#contact">Hire me <Glyph name="arrow" /></a>
+    <a class="btn btn--ghost hire" href="#contact">Hire me</a>
   </div>
 </header>
 
@@ -78,7 +75,7 @@ const items = [
     top: 0;
     z-index: 50;
     background: var(--bg);
-    border-bottom: 1px solid #151b36;
+    border-bottom: 1px solid var(--border);
   }
 
   .inner {
@@ -96,16 +93,15 @@ const items = [
     gap: 12px;
     min-height: 44px;
     color: var(--text);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 18px;
+    font-weight: 500;
     text-decoration: none;
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 clamp(16px, 2.2vw, 34px);
+    gap: 0 clamp(16px, 2.2vw, 32px);
   }
 
   li a {
@@ -113,26 +109,30 @@ const items = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #d5d9ea;
+    color: var(--secondary);
+    font-size: 15px;
+    transition: color 150ms var(--ease);
     text-decoration: none;
   }
 
   li a:hover,
   li a[aria-current] {
-    color: #fff;
+    color: var(--text);
   }
 
   li a[aria-current]::after {
     content: '';
     position: absolute;
-    inset: auto 0 2px;
+    inset: auto 0 4px;
     height: 2px;
     border-radius: 1px;
-    background: var(--grad);
+    background: var(--accent);
   }
 
   .hire {
-    min-height: 44px;
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 15px;
   }
 
   .toggle {
@@ -147,7 +147,7 @@ const items = [
       justify-content: center;
       width: 44px;
       height: 44px;
-      border: 1px solid #7d86ab;
+      border: 1px solid var(--border);
       border-radius: 8px;
       background: transparent;
       color: var(--text);

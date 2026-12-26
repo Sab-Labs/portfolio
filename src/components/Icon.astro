@@ -7,7 +7,7 @@ interface Props {
   color?: string;
 }
 
-const { name, size = 28, color = icons[name].color } = Astro.props;
+const { name, size = 20, color = 'currentColor' } = Astro.props;
 ---
 
 <svg viewBox="0 0 24 24" width={size} height={size} fill={color} aria-hidden="true"><path d={icons[name].path} /></svg>

@@ -1,0 +1,33 @@
+---
+// Inventory tag, like the labels in the asset register. One per project.
+interface Props {
+  number: number;
+}
+
+const { number } = Astro.props;
+---
+
+<span class="tag">PRJ-{String(number).padStart(2, '0')}</span>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 500 12px/1 var(--mono);
+  }
+
+  /* Punched hole */
+  .tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+</style>

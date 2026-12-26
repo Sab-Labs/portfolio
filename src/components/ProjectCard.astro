@@ -2,12 +2,15 @@
 import type { Project } from '../data/portfolio';
 import Glyph from './Glyph.astro';
 import ProjectArt from './ProjectArt.astro';
+import Tag from './Tag.astro';
 
 interface Props {
   project: Project;
+  /** Position in the list, printed on the inventory tag. */
+  number: number;
 }
 
-const { project } = Astro.props;
+const { project, number } = Astro.props;
 const links = [
   project.links?.demo ? { label: 'View project', href: project.links.demo } : null,
   project.links?.code ? { label: 'View code', href: project.links.code } : null,
@@ -17,6 +20,7 @@ const links = [
 <article>
   <ProjectArt art={project.art} />
   <div class="body">
+    <Tag number={number} />
     <h3>{project.title}</h3>
     <p>{project.problem}</p>
     <p>{project.contribution}</p>
@@ -25,7 +29,7 @@ const links = [
       <p class="links">
         {links.map((l) => (
           <a href={l.href} rel="noopener noreferrer" target="_blank">
-            {l.label}<span class="visually-hidden">: {project.title} (opens in a new tab)</span> <Glyph name="arrow" size={15} />
+            {l.label}<span class="visually-hidden">: {project.title} (opens in a new tab)</span> <Glyph name="arrow" size={16} />
           </a>
         ))}
       </p>
@@ -38,8 +42,8 @@ const links = [
     display: flex;
     flex-direction: column;
     height: 100%;
-    border: 1px solid #2f3861;
-    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     background: var(--surface);
     overflow: hidden;
   }
@@ -48,32 +52,31 @@ const links = [
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 22px;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 24px;
   }
 
   h3 {
-    font-size: 19px;
-    letter-spacing: -0.01em;
+    margin-top: 8px;
+    font-size: 20px;
   }
 
   p {
-    color: var(--muted);
-    font-size: 15.5px;
-    line-height: 1.55;
+    color: var(--secondary);
+    font-size: 15px;
   }
 
   .stack {
     margin-top: auto;
-    padding-top: 8px;
-    color: var(--accent);
-    font-size: 14.5px;
+    padding-top: 16px;
+    color: var(--muted);
+    font: 400 13px/20px var(--mono);
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
     gap: 0 20px;
   }
 
@@ -82,6 +85,5 @@ const links = [
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    text-decoration: none;
   }
 </style>

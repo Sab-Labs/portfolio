@@ -1,14 +1,16 @@
 ---
 import type { Project } from '../data/portfolio';
-import Glyph from './Glyph.astro';
 import Icon from './Icon.astro';
 import ProjectArt from './ProjectArt.astro';
+import Tag from './Tag.astro';
 
 interface Props {
   project: Project;
+  /** Position in the list, printed on the inventory tag. */
+  number: number;
 }
 
-const { project } = Astro.props;
+const { project, number } = Astro.props;
 ---
 
 <article class="featured" aria-labelledby="featured-title">
@@ -18,10 +20,7 @@ const { project } = Astro.props;
 
   <div class="body">
     <div class="intro">
-    <p class="tags">
-      <span class="tag tag--accent">Featured</span>
-      {project.kind && <span class="tag">{project.kind}</span>}
-    </p>
+    <p class="meta"><Tag number={number} />{project.kind}</p>
     <h3 id="featured-title">{project.title}</h3>
     <p class="problem">{project.problem}</p>
     <p class="contribution">{project.contribution}</p>
@@ -30,17 +29,17 @@ const { project } = Astro.props;
       <div class="actions">
         {project.links?.demo && (
           <a class="btn" href={project.links.demo} rel="noopener noreferrer" target="_blank">
-            View live<span class="visually-hidden"> {project.title} (opens in a new tab)</span> <Glyph name="arrow" />
+            View live<span class="visually-hidden"> {project.title} (opens in a new tab)</span>
           </a>
         )}
         {project.links?.code && (
           <a
-            class:list={['btn', { 'btn--ghost': project.links?.demo }]}
+            class="btn btn--ghost"
             href={project.links.code}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <Icon name="github" size={20} color="currentColor" /> View code on GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+            <Icon name="github" size={18} /> View code on GitHub<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         )}
       </div>
@@ -67,33 +66,22 @@ const { project } = Astro.props;
 <style>
   .featured {
     display: grid;
-    margin-bottom: 40px;
-    border: 1px solid #3b3f8a;
-    border-radius: 14px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     background: var(--surface);
     overflow: hidden;
   }
 
-  .media {
-    background: #1c1a4a;
-  }
-
-  /* Banner across the top; a wider crop of the drawing on big screens. */
   @media (min-width: 680px) {
     .media :global(svg) {
-      aspect-ratio: 400 / 150;
-    }
-  }
-
-  @media (min-width: 1040px) {
-    .media :global(svg) {
-      aspect-ratio: 400 / 135;
+      aspect-ratio: 400 / 176;
     }
   }
 
   .body {
     display: grid;
-    gap: 28px 56px;
+    gap: 32px 56px;
     padding: clamp(24px, 3vw, 40px);
   }
 
@@ -101,98 +89,73 @@ const { project } = Astro.props;
   .details {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
   }
 
-  .label {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .label + * {
-    margin-top: -4px;
-  }
-
-  .details .label:not(:first-child) {
-    margin-top: 8px;
-  }
-
-  .tags {
+  .meta {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tag {
-    padding: 4px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    align-items: center;
+    gap: 12px;
     color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .tag--accent {
-    border-color: transparent;
-    background: var(--grad);
-    color: #fff;
+    font-size: 14px;
   }
 
   h3 {
+    margin-top: 4px;
     font-size: clamp(24px, 2.4vw, 32px);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+  }
+
+  .label {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .details .label:not(:first-child) {
+    margin-top: 12px;
   }
 
   .problem {
-    color: var(--text);
     font-size: 17px;
   }
 
   .contribution {
-    color: var(--muted);
+    color: var(--secondary);
   }
 
   .highlights {
     display: grid;
     gap: 8px;
-    padding-left: 20px;
-    color: var(--muted);
-    font-size: 15.5px;
+    padding-left: 16px;
+    color: var(--secondary);
+    font-size: 15px;
   }
 
   .highlights li::marker {
-    color: var(--accent);
+    color: var(--muted);
   }
 
   .stack {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 4px;
     padding: 0;
     list-style: none;
   }
 
   .stack li {
-    padding: 5px 12px;
-    border-radius: 6px;
-    background: #1d2350;
-    color: #d5d9ea;
-    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--raised);
+    color: var(--secondary);
+    font: 400 13px/20px var(--mono);
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 16px;
-    margin-top: 8px;
+    gap: 12px;
+    margin-top: 12px;
   }
 
   @media (min-width: 960px) {

@@ -5,14 +5,11 @@ import Icon from './Icon.astro';
 
 <section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <header class="section__head">
-      <p class="eyebrow">My skills</p>
-      <h2 id="skills-title">Technologies I use</h2>
-    </header>
+    <h2 class="section__title" id="skills-title">Technologies I use</h2>
     <ul class="skills" role="list">
       {skills.map((s) => (
         <li>
-          <Icon name={s.icon} size={30} />
+          <Icon name={s.icon} size={20} />
           <h3>{s.name}</h3>
           <p>{s.detail}</p>
         </li>
@@ -25,33 +22,37 @@ import Icon from './Icon.astro';
 <style>
   .skills {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-    gap: 0 56px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 0 48px;
   }
 
   li {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding-block: 18px;
-    border-bottom: 2px solid #252b55;
+    gap: 12px;
+    min-height: 56px;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+  }
+
+  li :global(svg) {
+    flex: none;
   }
 
   h3 {
-    font-size: 17px;
-    letter-spacing: 0;
+    color: var(--text);
+    font-size: 16px;
   }
 
   li p {
     margin-left: auto;
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: 14px;
     text-align: right;
   }
 
   .other {
     margin-top: 32px;
-    color: var(--muted);
-    text-align: center;
+    color: var(--secondary);
   }
 </style>

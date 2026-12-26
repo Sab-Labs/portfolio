@@ -14,8 +14,8 @@ export interface Link {
 export interface Profile {
   name: string;
   role: string;
-  /** Optional second line of the hero heading. */
-  tagline?: string;
+  /** Hero heading. */
+  headline: string;
   /** Cut-out portrait (transparent PNG) from src/assets; Astro resizes it and serves WebP. Leave undefined to show the laptop illustration. */
   photo?: ImageMetadata;
   /** Giant words drawn behind the photo in the hero, one line each. */
@@ -63,7 +63,7 @@ export interface Project {
   };
   /** Shown large at the top of Projects. Mark one project only. */
   featured?: boolean;
-  /** Short label above the featured title, e.g. "Full stack". */
+  /** Short label beside the inventory tag, e.g. "Full stack". */
   kind?: string;
   /** Key features listed on the featured card. */
   highlights?: string[];
@@ -80,7 +80,6 @@ export interface Skill {
 export interface Fact {
   value: string;
   label: string;
-  icon: 'briefcase' | 'code' | 'layers' | 'cap';
 }
 
 export interface Experience {
@@ -107,21 +106,22 @@ export interface Award {
 export const profile: Profile = {
   name: 'Sabareeswaran',
   role: 'Full Stack Developer',
+  headline: 'Sabareeswaran builds web apps from the interface to the database',
   photo,
   backdrop: ['Full Stack'],
   statement:
-    'I build responsive, reliable web applications with React, Next.js and JavaScript, from the interface to the data behind it.',
+    "I'm a full stack developer. I build responsive, reliable web applications with React, Next.js and JavaScript.",
   about: [
     'I am a full stack developer who builds web applications with React.js, Next.js, JavaScript and MySQL.',
     'I hold a B.Tech in Computer Science Engineering, which also gave me a grounding in data science.',
-    'I build reliable, user-focused web applications that work seamlessly across every device.',
+    'I build reliable, user-focused web applications that work on desktop, tablet and mobile.',
   ],
   email: 'msabareeswaran23@gmail.com',
   links: {
     github: 'https://github.com/Sab-Labs',
     linkedin: 'https://www.linkedin.com/in/m-sabareeswaran',
   },
-  resumeFile: undefined,
+  resumeFile: '/sabareeswaran-resume.pdf',
   siteUrl: undefined,
   seo: {
     title: 'Sabareeswaran · Full Stack Developer',
@@ -140,10 +140,10 @@ export const education: Education = {
 };
 
 export const facts: Fact[] = [
-  { value: '2', label: 'Internships', icon: 'briefcase' },
-  { value: '5', label: 'Projects built', icon: 'code' },
-  { value: '19', label: 'Technologies I work with', icon: 'layers' },
-  { value: 'B.Tech', label: 'Computer Science, 2025', icon: 'cap' },
+  { value: '2', label: 'Internships' },
+  { value: '5', label: 'Projects built' },
+  { value: '19', label: 'Technologies I work with' },
+  { value: 'B.Tech', label: 'Computer Science, 2025' },
 ];
 
 export const projects: Project[] = [
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     art: 'pixels',
     problem: 'Classifies images using a convolutional neural network.',
     contribution:
-      'I prepared the images and applied transfer learning, which improved accuracy and reduced training time.',
+      'I prepared the images and trained the model with transfer learning.',
     stack: ['Python', 'TensorFlow', 'CNN'],
   },
   {

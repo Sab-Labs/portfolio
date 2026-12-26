@@ -12,9 +12,9 @@
 
 <style>
   .code {
-    border: 1px solid #303a66;
-    border-radius: 10px;
-    background: #0a1026;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
     overflow: hidden;
   }
 
@@ -22,9 +22,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 16px;
-    border-bottom: 1px solid #1d2546;
-    color: #d5d9ea;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--secondary);
     font: 500 13px/1.4 var(--mono);
   }
 
@@ -32,12 +32,12 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #5ee07a;
+    background: var(--muted);
   }
 
   pre {
-    padding: 14px 16px 18px;
-    color: #d5d9ea;
+    padding: 16px;
+    color: var(--secondary);
     font: 400 clamp(10.5px, 3.3vw, 12.5px)/1.75 var(--mono);
     font-variant-ligatures: none;
   }
@@ -52,7 +52,7 @@
   }
 
   em {
-    color: #ffa06b;
+    color: var(--text);
     font-style: normal;
   }
 
