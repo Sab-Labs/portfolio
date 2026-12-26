@@ -1,0 +1,39 @@
+---
+import { education, certifications, awards } from '../data/portfolio';
+---
+
+<section class="section section--alt" id="education" aria-labelledby="education-title">
+  <div class="container ledger">
+    <h2 class="section__title" id="education-title">Education</h2>
+    <article>
+      <p class="period">{education.period}</p>
+      <div>
+        <h3>{education.degree}</h3>
+        <p>{education.institution}{education.location && `, ${education.location}`}</p>
+      </div>
+      <div>
+        {education.specialization && <p>Specialization in {education.specialization}</p>}
+        {education.coursework && <p>Coursework: {education.coursework.join(', ')}</p>}
+      </div>
+    </article>
+    {certifications.map((c) => (
+      <article>
+        <p class="period">{c.period}</p>
+        <div>
+          <h3>{c.name}</h3>
+          <p>{c.issuer}</p>
+        </div>
+      </article>
+    ))}
+    {awards.map((a) => (
+      <article>
+        <p class="period">{a.year}</p>
+        <div>
+          <h3>{a.name}</h3>
+          {a.issuer && <p>{a.issuer}</p>}
+        </div>
+        {a.detail && <p>{a.detail}</p>}
+      </article>
+    ))}
+  </div>
+</section>
