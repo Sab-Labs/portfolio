@@ -12,7 +12,7 @@ import Icon from './Icon.astro';
       <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
     </div>
 
-    <div>
+    <div class="links" data-links>
       <ul class="social" role="list">
         {profile.links.github && <li><a href={profile.links.github} rel="noopener noreferrer" target="_blank"><Icon name="github" size={18} />GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
         {profile.links.linkedin && <li><a href={profile.links.linkedin} rel="noopener noreferrer" target="_blank"><Icon name="linkedin" size={18} />LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
@@ -25,6 +25,22 @@ import Icon from './Icon.astro';
 </section>
 
 <script>
+  /* Rows stay visible without JS; they are only held back once we know we can reveal them. */
+  const links = document.querySelector<HTMLElement>('[data-links]');
+
+  if (links && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    links.dataset.links = 'waiting';
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        links.dataset.links = 'shown';
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(links);
+  }
+
   const button = document.querySelector<HTMLButtonElement>('[data-copy]');
   const status = document.querySelector<HTMLElement>('[data-copy-status]');
 
@@ -38,14 +54,17 @@ import Icon from './Icon.astro';
       try {
         await navigator.clipboard.writeText(button.dataset.copy ?? '');
         if (label) label.textContent = 'Email copied';
+        button.dataset.copied = '';
         if (status) status.textContent = 'Email address copied to clipboard.';
       } catch {
+        delete button.dataset.copied;
         if (label) label.textContent = 'Copy failed';
         if (status) status.textContent = 'Could not copy. Select the address instead.';
       }
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         if (label) label.textContent = original;
+        delete button.dataset.copied;
         if (status) status.textContent = '';
       }, 2000);
     });
@@ -70,6 +89,7 @@ import Icon from './Icon.astro';
   .social a,
   .email,
   .copy {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -85,7 +105,21 @@ import Icon from './Icon.astro';
     text-decoration: none;
     overflow-wrap: anywhere;
     cursor: pointer;
-    transition: color 150ms var(--ease);
+    transition: color 150ms var(--ease), padding-left 300ms var(--ease);
+  }
+
+  /* Accent line that draws over the row's top border. */
+  .social a::before,
+  .email::before,
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 450ms var(--ease);
   }
 
   .social a:hover,
@@ -94,8 +128,82 @@ import Icon from './Icon.astro';
     color: var(--text);
   }
 
-  .grid :global(svg) {
+  .social a:focus-visible::before,
+  .email:focus-visible::before,
+  .copy:focus-visible::before,
+  .copy[data-copied]::before {
+    transform: scaleX(1);
+  }
+
+  .links :global(svg) {
     flex: none;
+    transition: color 150ms var(--ease);
+  }
+
+  .copy[data-copied] {
+    color: var(--text);
+  }
+
+  .copy[data-copied] :global(svg) {
+    color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .social a:hover,
+    .email:hover,
+    .copy:hover {
+      padding-left: 8px;
+    }
+
+    .social a:hover::before,
+    .email:hover::before,
+    .copy:hover::before {
+      transform: scaleX(1);
+    }
+
+    .links a:hover :global(svg),
+    .copy:hover :global(svg) {
+      color: var(--accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-links='waiting'] :is(li, .email, .copy) {
+      opacity: 0;
+    }
+
+    [data-links='shown'] :is(li, .email, .copy) {
+      animation: row-in 600ms var(--ease) backwards;
+    }
+
+    [data-links='shown'] li:nth-child(2) {
+      animation-delay: 90ms;
+    }
+
+    [data-links='shown'] .email {
+      animation-delay: 180ms;
+    }
+
+    [data-links='shown'] .copy {
+      animation-delay: 270ms;
+    }
+
+    .copy[data-copied] :global(svg) {
+      animation: copied-pop 400ms var(--ease);
+    }
+  }
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes copied-pop {
+    40% {
+      transform: scale(1.35) rotate(-8deg);
+    }
   }
 
   @media (min-width: 760px) {
