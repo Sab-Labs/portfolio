@@ -32,4 +32,29 @@ const rest = projects.filter((p) => p !== featured);
       grid-template-columns: 1fr 1fr;
     }
   }
+
+  /* Cards step towards the reader on hover. The wide featured card needs less scale for the same lift. */
+  .container :global(article) {
+    --lift: scale(1.03);
+    position: relative;
+    transition: transform 350ms var(--ease), border-color 350ms var(--ease), box-shadow 350ms var(--ease);
+  }
+
+  .container :global(article.featured) {
+    --lift: scale(1.015);
+  }
+
+  @media (hover: hover) {
+    .container :global(article:hover) {
+      z-index: 1;
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 48px rgb(0 0 0 / 0.55);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .container :global(article:hover) {
+      transform: translateY(-4px) var(--lift);
+    }
+  }
 </style>

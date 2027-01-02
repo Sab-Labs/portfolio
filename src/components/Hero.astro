@@ -76,11 +76,11 @@ const halftone = profile.photo && (await getImage({ src: profile.photo, width: 8
   // the font loads, and the plain text is put back at the end so it can rewrap.
   const title = document.getElementById('hero-title');
   if (title && !still) {
-    const text = title.textContent ?? '';
+    const text = title.textContent ?? ''; // may hold no-break spaces, so split on plain ones only
     const reveal = async () => {
       await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]);
 
-      const words = text.trim().split(/\s+/).map((word) => {
+      const words = text.trim().split(/[ \n]+/).map((word) => {
         const span = document.createElement('span');
         span.textContent = word;
         return span;

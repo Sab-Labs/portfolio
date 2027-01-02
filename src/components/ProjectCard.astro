@@ -53,17 +53,8 @@ const links = [
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    article {
-      transition: transform 400ms var(--ease), border-color 400ms var(--ease);
-    }
-
     .media :global(svg) {
       transition: transform 600ms var(--ease);
-    }
-
-    article:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
     }
 
     article:hover .media :global(svg) {

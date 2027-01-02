@@ -109,11 +109,11 @@ export interface Award {
 export const profile: Profile = {
   name: 'Sabareeswaran',
   role: 'Full Stack Developer',
-  headline: 'Sabareeswaran builds web apps from the interface to the database',
+  headline: "Hi, I'm Sabareeswaran. I\u00a0build apps from first click to last query.",
   photo,
   backdrop: ['Full Stack'],
   statement:
-    'I work with React and Next.js on the front end, and NestJS and PostgreSQL behind it.',
+    "I'm a full stack developer. The screen you see, the API behind it and the database underneath: I work on all three, mostly with React, Next.js and JavaScript.",
   about: [
     'I am a full stack developer who builds web applications with React.js, Next.js, JavaScript and MySQL.',
     'I hold a B.Tech in Computer Science Engineering, which also gave me a grounding in data science.',
