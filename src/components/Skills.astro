@@ -1,58 +1,103 @@
 ---
-import { skills, otherTools } from '../data/portfolio';
+import { skills, skillGroups, otherTools } from '../data/portfolio';
 import Icon from './Icon.astro';
 ---
 
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section section--alt" id="skills" aria-labelledby="skills-title">
   <div class="container">
     <h2 class="section__title" id="skills-title">Technologies I use</h2>
-    <ul class="skills" role="list">
-      {skills.map((s) => (
-        <li>
-          <Icon name={s.icon} size={20} />
-          <h3>{s.name}</h3>
-          <p>{s.detail}</p>
-        </li>
+    <div class="groups">
+      {skillGroups.map((group) => (
+        <div class="group">
+          <h3>{group}</h3>
+          <ul role="list">
+            {skills.filter((s) => s.group === group).map((s) => (
+              <li>
+                <Icon name={s.icon} size={20} />
+                <div>
+                  <p class="name">{s.name}</p>
+                  <p class="detail">{s.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
     {otherTools.length > 0 && <p class="other">I also use {new Intl.ListFormat('en').format(otherTools)}.</p>}
   </div>
 </section>
 
 <style>
-  .skills {
+  .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 0 48px;
+    gap: 32px 40px;
+  }
+
+  .group {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  h3 {
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
   }
 
   li {
     display: flex;
-    align-items: center;
     gap: 12px;
-    min-height: 56px;
-    border-top: 1px solid var(--border);
     color: var(--secondary);
   }
 
   li :global(svg) {
     flex: none;
+    margin-top: 2px;
   }
 
-  h3 {
+  .name {
     color: var(--text);
-    font-size: 16px;
+    line-height: 24px;
   }
 
-  li p {
-    margin-left: auto;
+  .detail {
     color: var(--muted);
     font-size: 14px;
-    text-align: right;
+    line-height: 20px;
   }
 
   .other {
-    margin-top: 32px;
+    margin-top: 40px;
     color: var(--secondary);
+  }
+
+  /* Phones get names only, so the list stays short. */
+  @media (max-width: 679px) {
+    .detail {
+      display: none;
+    }
+  }
+
+  @media (min-width: 680px) {
+    .groups {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .groups {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    ul {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
   }
 </style>

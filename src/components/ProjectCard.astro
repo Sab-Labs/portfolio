@@ -18,7 +18,7 @@ const links = [
 ---
 
 <article>
-  <ProjectArt art={project.art} />
+  <div class="media"><ProjectArt art={project.art} /></div>
   <div class="body">
     <Tag number={number} />
     <h3>{project.title}</h3>
@@ -46,6 +46,29 @@ const links = [
     border-radius: 12px;
     background: var(--surface);
     overflow: hidden;
+  }
+
+  .media {
+    overflow: hidden;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    article {
+      transition: transform 400ms var(--ease), border-color 400ms var(--ease);
+    }
+
+    .media :global(svg) {
+      transition: transform 600ms var(--ease);
+    }
+
+    article:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    article:hover .media :global(svg) {
+      transform: scale(1.04);
+    }
   }
 
   .body {

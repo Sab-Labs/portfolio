@@ -1,12 +1,15 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { profile, skills } from '../data/portfolio';
 import CodeCard from './CodeCard.astro';
 import Glyph from './Glyph.astro';
 import Icon from './Icon.astro';
 
-const shown = ['JavaScript', 'React.js', 'Next.js', 'Tailwind CSS', 'MySQL', 'Docker', 'Git'];
+const shown = ['JavaScript', 'React.js', 'Next.js', 'Tailwind CSS', 'PostgreSQL', 'Docker', 'Git'];
 const tech = shown.map((n) => skills.find((s) => s.name === n)).filter((s) => s !== undefined);
+
+// Same cut-out again for the halftone layer, which needs it as a CSS url().
+const halftone = profile.photo && (await getImage({ src: profile.photo, width: 800, format: 'webp', quality: 82 }));
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -40,17 +43,20 @@ const tech = shown.map((n) => skills.find((s) => s.name === n)).filter((s) => s 
             {profile.backdrop.map((word) => <span>{word}</span>)}
           </p>
         )}
+        <div class="portrait">
         <Image
           class="cutout"
           src={profile.photo}
           alt={`Portrait of ${profile.name}`}
-          widths={[400, 600, 800, 1200]}
-          sizes="(min-width: 960px) 630px, 92vw"
+          widths={[400, 640, 800, 1000, 1200]}
+          sizes="(min-width: 1328px) 571px, (min-width: 720px) 44vw, 84vw"
           format="webp"
           quality={82}
           loading="eager"
           fetchpriority="high"
         />
+        {halftone && <div class="halftone" style={`--photo: url("${halftone.src}")`} aria-hidden="true"></div>}
+        </div>
       </div>
     ) : (
       <div class="stage">
@@ -62,6 +68,79 @@ const tech = shown.map((n) => skills.find((s) => s.name === n)).filter((s) => s 
     )}
   </div>
 </section>
+
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Headline: each line rises out of its own mask, once. Lines are measured after
+  // the font loads, and the plain text is put back at the end so it can rewrap.
+  const title = document.getElementById('hero-title');
+  if (title && !still) {
+    const text = title.textContent ?? '';
+    const reveal = async () => {
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]);
+
+      const words = text.trim().split(/\s+/).map((word) => {
+        const span = document.createElement('span');
+        span.textContent = word;
+        return span;
+      });
+      title.replaceChildren(...words.flatMap((w, i) => (i ? [' ', w] : [w])));
+
+      const lines: string[][] = [];
+      let top = NaN;
+      for (const w of words) {
+        if (w.offsetTop !== top) lines.push([]);
+        top = w.offsetTop;
+        lines[lines.length - 1].push(w.textContent ?? '');
+      }
+
+      const spoken = document.createElement('span');
+      spoken.className = 'visually-hidden';
+      spoken.textContent = text;
+      const moving = lines.map((line) => {
+        const mask = document.createElement('span');
+        const inner = document.createElement('span');
+        mask.className = 'line';
+        mask.setAttribute('aria-hidden', 'true');
+        inner.textContent = line.join(' ');
+        mask.append(inner);
+        return { mask, inner };
+      });
+      title.replaceChildren(spoken, ...moving.map((m) => m.mask));
+      title.classList.add('is-ready');
+
+      await Promise.all(
+        moving.map(({ inner }, i) =>
+          inner.animate(
+            [{ transform: 'translateY(1.25em) rotate(3deg)' }, { transform: 'none' }],
+            { duration: 1100, delay: 100 + i * 120, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+          ).finished,
+        ),
+      );
+    };
+    reveal()
+      .catch(() => {})
+      .finally(() => {
+        title.textContent = text;
+        title.classList.add('is-ready');
+      });
+  }
+
+  // Portrait: a halftone print follows the mouse.
+  const portrait = document.querySelector<HTMLElement>('.portrait');
+  const dots = portrait?.querySelector<HTMLElement>('.halftone');
+  if (portrait && dots) {
+    portrait.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const box = portrait.getBoundingClientRect();
+      dots.style.setProperty('--x', `${e.clientX - box.left}px`);
+      dots.style.setProperty('--y', `${e.clientY - box.top}px`);
+      dots.classList.add('is-loaded', 'is-on');
+    });
+    portrait.addEventListener('pointerleave', () => dots.classList.remove('is-on'));
+  }
+</script>
 
 <style>
   .hero {
@@ -86,6 +165,36 @@ const tech = shown.map((n) => skills.find((s) => s.name === n)).filter((s) => s 
     font-size: clamp(36px, 4.1vw, 60px);
     line-height: 1.08;
     letter-spacing: -0.02em;
+  }
+
+  /* Hidden until the script has split the lines; shows by itself if it never does. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) h1:not(.is-ready) {
+      animation: title-fallback 0s 2.5s both;
+    }
+  }
+
+  @keyframes title-fallback {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Room for descenders inside each mask */
+  h1 :global(.line) {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+    white-space: nowrap;
+  }
+
+  h1 :global(.line > span) {
+    display: block;
+    transform-origin: left;
   }
 
   .statement {
@@ -198,13 +307,60 @@ const tech = shown.map((n) => skills.find((s) => s.name === n)).filter((s) => s 
     transform: scaleY(3.3);
   }
 
-  .cutout {
-    margin-top: 4cqi;
+  .portrait {
+    position: relative;
     width: 92%;
+    margin-top: 4cqi;
+  }
+
+  /* Dots come from a soft dot grid pushed to hard black and white by contrast(). */
+  .halftone {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms var(--ease);
+    display: none;
+    -webkit-mask: radial-gradient(circle 170px at var(--x, 50%) var(--y, 50%), #000 45%, transparent),
+      linear-gradient(180deg, #000 72%, transparent 98%), var(--photo) 0 0 / 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(circle 170px at var(--x, 50%) var(--y, 50%), #000 45%, transparent),
+      linear-gradient(180deg, #000 72%, transparent 98%), var(--photo) 0 0 / 100% 100%;
+    mask-composite: intersect;
+  }
+
+  .halftone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #fff, #000) 0 0 / 6px 6px, var(--photo) 0 0 / 100% 100%, #000;
+    background-blend-mode: overlay, normal;
+    filter: grayscale(1) brightness(1.25) contrast(6);
+  }
+
+  /* Not displayed until the first mouse move, so phones never download its photo. */
+  .halftone:global(.is-loaded) {
+    display: block;
+  }
+
+  .halftone:global(.is-on) {
+    opacity: 1;
+  }
+
+  .cutout {
+    width: 100%;
     height: auto;
     filter: grayscale(1) contrast(1.06);
     -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
     mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+  }
+
+  /* Tablets and phones held sideways: text and photo side by side */
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+    }
   }
 
   @media (min-width: 960px) {

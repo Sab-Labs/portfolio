@@ -3,10 +3,10 @@ import { profile } from '../data/portfolio';
 
 const items = [
   { href: '#top', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#about', label: 'About' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -66,8 +66,17 @@ const items = [
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
-  document.addEventListener('scroll', update, { passive: true });
-  update();
+  let queued = false;
+  const queueUpdate = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+  document.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('load', queueUpdate);
 </script>
 
 <style>

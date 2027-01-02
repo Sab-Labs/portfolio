@@ -2,12 +2,11 @@
 import { profile, facts } from '../data/portfolio';
 ---
 
-<section class="section section--alt" id="about" aria-labelledby="about-title">
+<section class="section" id="about" aria-labelledby="about-title">
   <div class="container grid">
     <div>
       <h2 id="about-title">About me</h2>
       <p class="text">{profile.about.join(' ')}</p>
-      <a class="btn btn--ghost" href="#experience">See my experience</a>
     </div>
     <ul class="facts" role="list">
       {facts.map((f) => (
@@ -26,7 +25,7 @@ import { profile, facts } from '../data/portfolio';
 
   .text {
     max-width: 34em;
-    margin: 16px 0 32px;
+    margin-top: 16px;
     color: var(--secondary);
   }
 

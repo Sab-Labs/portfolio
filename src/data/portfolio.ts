@@ -69,8 +69,11 @@ export interface Project {
   highlights?: string[];
 }
 
+export type SkillGroup = 'Frontend' | 'Backend' | 'Data & ML' | 'Tools';
+
 export interface Skill {
   name: string;
+  group: SkillGroup;
   icon: IconName;
   /** Where it was used, or what it is used for. */
   detail: string;
@@ -110,7 +113,7 @@ export const profile: Profile = {
   photo,
   backdrop: ['Full Stack'],
   statement:
-    "I'm a full stack developer. I build responsive, reliable web applications with React, Next.js and JavaScript.",
+    'I work with React and Next.js on the front end, and NestJS and PostgreSQL behind it.',
   about: [
     'I am a full stack developer who builds web applications with React.js, Next.js, JavaScript and MySQL.',
     'I hold a B.Tech in Computer Science Engineering, which also gave me a grounding in data science.',
@@ -202,26 +205,29 @@ export const projects: Project[] = [
 ];
 
 export const skills: Skill[] = [
-  { name: 'JavaScript', icon: 'javascript', detail: 'Axagon, Agency Website' },
-  { name: 'TypeScript', icon: 'typescript', detail: 'IT Asset Register' },
-  { name: 'React.js', icon: 'react', detail: 'Axagon, Agency Website' },
-  { name: 'Next.js', icon: 'nextdotjs', detail: 'IT Asset Register' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss', detail: 'Axagon, Agency Website' },
-  { name: 'NestJS', icon: 'nestjs', detail: 'REST API, IT Asset Register' },
-  { name: 'PostgreSQL', icon: 'postgresql', detail: 'IT Asset Register' },
-  { name: 'Prisma', icon: 'prisma', detail: 'ORM, migrations' },
-  { name: 'MySQL', icon: 'mysql', detail: 'Databases' },
-  { name: 'HTML', icon: 'html5', detail: 'Web interfaces' },
-  { name: 'CSS', icon: 'css3', detail: 'Web interfaces' },
-  { name: 'Jest', icon: 'jest', detail: 'API tests' },
-  { name: 'Docker', icon: 'docker', detail: 'IT Asset Register' },
-  { name: 'Git', icon: 'git', detail: 'Version control' },
-  { name: 'GitHub', icon: 'github', detail: 'Code hosting' },
-  { name: 'Python', icon: 'python', detail: 'Machine learning, data' },
-  { name: 'TensorFlow', icon: 'tensorflow', detail: 'Image classification' },
-  { name: 'Streamlit', icon: 'streamlit', detail: 'Q&A system, HR dashboard' },
-  { name: 'Google Colab', icon: 'googlecolab', detail: 'Notebooks' },
+  { name: 'JavaScript', group: 'Frontend', icon: 'javascript', detail: 'Axagon, Agency Website' },
+  { name: 'TypeScript', group: 'Frontend', icon: 'typescript', detail: 'IT Asset Register' },
+  { name: 'React.js', group: 'Frontend', icon: 'react', detail: 'Axagon, Agency Website' },
+  { name: 'Next.js', group: 'Frontend', icon: 'nextdotjs', detail: 'IT Asset Register' },
+  { name: 'Tailwind CSS', group: 'Frontend', icon: 'tailwindcss', detail: 'Axagon, Agency Website' },
+  { name: 'NestJS', group: 'Backend', icon: 'nestjs', detail: 'REST API, IT Asset Register' },
+  { name: 'PostgreSQL', group: 'Backend', icon: 'postgresql', detail: 'IT Asset Register' },
+  { name: 'Prisma', group: 'Backend', icon: 'prisma', detail: 'ORM, migrations' },
+  { name: 'MySQL', group: 'Backend', icon: 'mysql', detail: 'Databases' },
+  { name: 'HTML', group: 'Frontend', icon: 'html5', detail: 'Web interfaces' },
+  { name: 'CSS', group: 'Frontend', icon: 'css3', detail: 'Web interfaces' },
+  { name: 'Jest', group: 'Tools', icon: 'jest', detail: 'API tests' },
+  { name: 'Docker', group: 'Tools', icon: 'docker', detail: 'IT Asset Register' },
+  { name: 'Git', group: 'Tools', icon: 'git', detail: 'Version control' },
+  { name: 'GitHub', group: 'Tools', icon: 'github', detail: 'Code hosting' },
+  { name: 'Python', group: 'Data & ML', icon: 'python', detail: 'Machine learning, data' },
+  { name: 'TensorFlow', group: 'Data & ML', icon: 'tensorflow', detail: 'Image classification' },
+  { name: 'Streamlit', group: 'Data & ML', icon: 'streamlit', detail: 'Q&A system, HR dashboard' },
+  { name: 'Google Colab', group: 'Data & ML', icon: 'googlecolab', detail: 'Notebooks' },
 ];
+
+/** Order of the columns in the skills section. */
+export const skillGroups: SkillGroup[] = ['Frontend', 'Backend', 'Data & ML', 'Tools'];
 
 /** Tools listed in one line under the skills grid. */
 export const otherTools: string[] = ['VS Code', 'Claude', 'Gemini', 'Cursor'];
